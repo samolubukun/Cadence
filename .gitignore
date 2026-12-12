@@ -63,3 +63,13 @@ video/
 .agents/
 skills-lock.json
 *.visual-check.*
+# Generated per build mode by scripts/prepare-cadence-mode.cjs
+/src/middleware.ts
+/src/app/api
+/src/app/(dashboard)
+/src/app/sign-in
+/src/app/sign-up
+/src/app/org-selection
+/src/app/not-found.tsx
+/src/app/robots.ts
+/src/app/sitemap.ts

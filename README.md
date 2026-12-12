@@ -156,35 +156,35 @@ flowchart TD
     classDef agentCluster fill:#f0fdf4,stroke:#16a34a,stroke-width:2px,color:#14532d;
 
     subgraph Tier1 ["1. Client & Presentation Layer"]
-        UI["Cadence Studio Frontend<br/><i>Next.js 16 • React 19 • TailwindCSS</i>"]
-        Dashboard["Observability & Analytics Dashboard<br/><i>Live Trace Waterfall • Token Burn KPIs</i>"]
+        UI["Cadence Studio Frontend<br/><i>Next.js 16 â€¢ React 19 â€¢ TailwindCSS</i>"]
+        Dashboard["Observability & Analytics Dashboard<br/><i>Live Trace Waterfall â€¢ Token Burn KPIs</i>"]
     end
 
     subgraph Tier2 ["2. Edge API Gateway & Dual-Stream Telemetry"]
         TRPC["tRPC API Routers & Streaming Handlers"]
-        Convex_DB[("Convex Reactive Database<br/>• Reactive State & Credit Accounting<br/>• Native Trace Engine (llm_traces)")]
-        Langfuse_Cloud[("Langfuse Cloud<br/>• Distributed Spans & Latencies<br/>• Generation Token Accounting")]
+        Convex_DB[("Convex Reactive Database<br/>â€¢ Reactive State & Credit Accounting<br/>â€¢ Native Trace Engine (llm_traces)")]
+        Langfuse_Cloud[("Langfuse Cloud<br/>â€¢ Distributed Spans & Latencies<br/>â€¢ Generation Token Accounting")]
     end
 
     subgraph Tier3 ["3. Serverless Modal GPU Microservice Clusters (NVIDIA A10G)"]
         direction TB
 
         subgraph AudioGroup ["Audio, Voice & Music Intelligence"]
-            AudioEng["CadenceAudioEngine<br/>• Chatterbox Turbo (TTS & Cloning)<br/>• Whisper large-v3 (Word STT)<br/>• OpenVoice v2 (Speech-to-Speech)"]
-            SoundEng["CadenceSoundEngine<br/>• Meta AudioGen (SFX Foley)<br/>• Meta MusicGen (Instrumentals)"]
-            SongEng["CadenceSongEngine<br/>• ACE-Step 1.5 Turbo (Vocal Songs)"]
-            StudioEng["CadenceStudioEngine<br/>• Meta Demucs v4 (4-Stem Split)<br/>• RVC v2 (Singing Voice Conversion)<br/>• Resemble Enhance (Audio Denoising)"]
+            AudioEng["CadenceAudioEngine<br/>â€¢ Chatterbox Turbo (TTS & Cloning)<br/>â€¢ Whisper large-v3 (Word STT)<br/>â€¢ OpenVoice v2 (Speech-to-Speech)"]
+            SoundEng["CadenceSoundEngine<br/>â€¢ Meta AudioGen (SFX Foley)<br/>â€¢ Meta MusicGen (Instrumentals)"]
+            SongEng["CadenceSongEngine<br/>â€¢ ACE-Step 1.5 Turbo (Vocal Songs)"]
+            StudioEng["CadenceStudioEngine<br/>â€¢ Meta Demucs v4 (4-Stem Split)<br/>â€¢ RVC v2 (Singing Voice Conversion)<br/>â€¢ Resemble Enhance (Audio Denoising)"]
         end
 
         subgraph VisualGroup ["Generative Vision & Video Intelligence"]
-            MediaEng["CadenceMediaEngine<br/>• SDXL-Turbo (Diffusion)<br/>• Wan2.1 1.3B (Generative Video)"]
-            QwenEng["QwenImageEngine<br/>• Qwen-Image-2.1 (Typography & RGBA)"]
-            SenseNovaEng["SenseNovaEngine<br/>• SenseNova-U1.5-8B MoT (Studio Inpainting)"]
+            MediaEng["CadenceMediaEngine<br/>â€¢ SDXL-Turbo (Diffusion)<br/>â€¢ Wan2.1 1.3B (Generative Video)"]
+            QwenEng["QwenImageEngine<br/>â€¢ Qwen-Image-2.1 (Typography & RGBA)"]
+            SenseNovaEng["SenseNovaEngine<br/>â€¢ SenseNova-U1.5-8B MoT (Studio Inpainting)"]
         end
 
         subgraph AgentGroup ["Conversational Voice Agents & Viral Media"]
-            AgentEng["CadenceAgentEngine (WebSockets)<br/>• Silero VAD (Instant Barge-In)<br/>• NVIDIA Parakeet ASR • Kokoro-82M TTS"]
-            ClipperEng["CadenceViralClipper (NVENC)<br/>• Whisper + Qwen2.5 Virality Scoring<br/>• YOLO11 Dynamic Speaker Reframe"]
+            AgentEng["CadenceAgentEngine (WebSockets)<br/>â€¢ Silero VAD (Instant Barge-In)<br/>â€¢ NVIDIA Parakeet ASR â€¢ Kokoro-82M TTS"]
+            ClipperEng["CadenceViralClipper (NVENC)<br/>â€¢ Whisper + Qwen2.5 Virality Scoring<br/>â€¢ YOLO11 Dynamic Speaker Reframe"]
         end
     end
 
@@ -698,63 +698,63 @@ Both Docker Compose recipes automatically spin up an embedded **MinIO S3 service
 
 ```
 cadence/
-├── cadence_engine.py           # Modal serverless GPU microservices (Audio, Song, Media)
-├── cadence_studio_engine.py    # Demucs v4 stem separator, RVC v2 singing, Resemble Enhance
-├── cadence_clipper_engine.py   # Viral clipper long-to-short video engine (YOLO11 + NVENC)
-├── cadence_agent_engine.py     # Real-time WebSocket voice agent (Silero VAD + Kokoro)
-├── qwen_image_engine.py        # Qwen-Image-2.1 DiT + Qwen3-VL typography studio
-├── sensenova_engine.py         # SenseNova-U1.5-8B MoT studio photorealism & inpainting
-├── docker/                     # Local on-prem Docker containerization suite
-│   ├── Dockerfile.audio        # Audio, Song, Beats, Media container
-│   ├── Dockerfile.studio       # Demucs, RVC v2, Resemble Enhance container
-│   ├── Dockerfile.clipper      # Video clipper container
-│   ├── Dockerfile.agent        # Real-time voice agent container
-│   ├── Dockerfile.qwen         # Qwen-Image-2.1 container
-│   ├── Dockerfile.sensenova    # SenseNova MoT container
-│   ├── Dockerfile.combined     # Monolith all-in-one container for gaming PCs/servers
-│   ├── docker-compose.modular.yml   # Modular microservices Compose
-│   ├── docker-compose.combined.yml  # Monolith Compose (port 8000 + MinIO)
-│   ├── docker-compose.override.macbook.yml # Apple Silicon MPS override
-│   └── fastapi_app/            # Local FastAPI entrypoints & runners
-├── convex/                     # Convex reactive database
-│   ├── schema.ts               # Tables: users, generations, voices, studio, agentSessions, adminUsers, llm_traces
-│   ├── studio.ts               # Music, SFX, Voice Changer, Media, Stems, and Singing mutations
-│   ├── voices.ts               # Voice queries, canonical catalog, and custom voice mutations
-│   ├── transcriptions.ts       # Whisper transcription mutations & timestamp ingestion
-│   ├── agent.ts                # Real-time Voice Agent session & turn management
-│   ├── admin.ts                # Admin user verification & role elevations
-│   ├── traces.ts               # Native Convex Trace Engine queries, KPIs & pruning
-│   └── credits.ts              # Credit transaction accounting ledger
-├── src/
-│   ├── app/                    # Next.js App Router
-│   │   ├── (dashboard)/        # Authenticated workspace layout
-│   │   │   ├── text-to-speech/ # Upgraded TTS studio view & generation playback
-│   │   │   ├── transcribe/     # Whisper STT studio with timestamp scrubber
-│   │   │   ├── music/          # Music Studio (MusicGen beats & ACE-Step songs)
-│   │   │   ├── sound-fx/       # Sound FX Studio (AudioGen Foley)
-│   │   │   ├── voice-changer/  # Voice Changer Studio (OpenVoice v2)
-│   │   │   ├── media/          # Visuals & Video Studio (SDXL, Qwen-Image, SenseNova, Wan2.1)
-│   │   │   ├── clipper/        # Viral Video Clipper Studio (Whisper + YOLO11 reframing)
-│   │   │   ├── agent/          # Real-time Duplex Voice Agent Studio (Silero VAD + Kokoro)
-│   │   │   ├── observability/  # AI & Model Observability Dashboard (Dual-stream waterfall)
-│   │   │   ├── voices/         # System & custom voice library
-│   │   │   ├── voice-clone/    # Dedicated voice cloning studio
-│   │   │   ├── usage/          # Usage & credit analytics ledger
-│   │   │   └── billing/        # Packs top-up & plan management
-│   │   └── api/                # Edge API routes & audio streaming proxy
-│   ├── features/               # Modular domain feature components
-│   │   ├── text-to-speech/     # TTS editor, presets, sliders, history search, audio preview
-│   │   ├── speech-to-text/     # Whisper waveform scrubber & timestamp block renderer
-│   │   ├── agent/              # Real-time voice agent visualizer, VAD & turn inspector
-│   │   ├── clipper/            # Viral clipper video player, subtitles & reframe controls
-│   │   ├── observability/      # Telemetry KPI cards, trace waterfall, filters & JSON export
-│   │   ├── usage/              # Credit breakdown charts, burn trends & audit ledger
-│   │   ├── voices/             # Voice card grid, category filters, audition players
-│   │   ├── voice-clone/        # Audio stem recorder, upload dropzone, clone wizard
-│   │   └── dashboard/          # Sidebar navigation and workspace overview
-│   ├── lib/                    # Storage, R2 S3 client, Convex clients, Langfuse dual-stream tracer
-│   └── trpc/                   # End-to-end typed RPC routers (voices, studio, agent, admin, billing)
-└── scripts/                    # Voice seeding, admin bootstrap, and Modal endpoint test suites
+â”œâ”€â”€ cadence_engine.py           # Modal serverless GPU microservices (Audio, Song, Media)
+â”œâ”€â”€ cadence_studio_engine.py    # Demucs v4 stem separator, RVC v2 singing, Resemble Enhance
+â”œâ”€â”€ cadence_clipper_engine.py   # Viral clipper long-to-short video engine (YOLO11 + NVENC)
+â”œâ”€â”€ cadence_agent_engine.py     # Real-time WebSocket voice agent (Silero VAD + Kokoro)
+â”œâ”€â”€ qwen_image_engine.py        # Qwen-Image-2.1 DiT + Qwen3-VL typography studio
+â”œâ”€â”€ sensenova_engine.py         # SenseNova-U1.5-8B MoT studio photorealism & inpainting
+â”œâ”€â”€ docker/                     # Local on-prem Docker containerization suite
+â”‚   â”œâ”€â”€ Dockerfile.audio        # Audio, Song, Beats, Media container
+â”‚   â”œâ”€â”€ Dockerfile.studio       # Demucs, RVC v2, Resemble Enhance container
+â”‚   â”œâ”€â”€ Dockerfile.clipper      # Video clipper container
+â”‚   â”œâ”€â”€ Dockerfile.agent        # Real-time voice agent container
+â”‚   â”œâ”€â”€ Dockerfile.qwen         # Qwen-Image-2.1 container
+â”‚   â”œâ”€â”€ Dockerfile.sensenova    # SenseNova MoT container
+â”‚   â”œâ”€â”€ Dockerfile.combined     # Monolith all-in-one container for gaming PCs/servers
+â”‚   â”œâ”€â”€ docker-compose.modular.yml   # Modular microservices Compose
+â”‚   â”œâ”€â”€ docker-compose.combined.yml  # Monolith Compose (port 8000 + MinIO)
+â”‚   â”œâ”€â”€ docker-compose.override.macbook.yml # Apple Silicon MPS override
+â”‚   â””â”€â”€ fastapi_app/            # Local FastAPI entrypoints & runners
+â”œâ”€â”€ convex/                     # Convex reactive database
+â”‚   â”œâ”€â”€ schema.ts               # Tables: users, generations, voices, studio, agentSessions, adminUsers, llm_traces
+â”‚   â”œâ”€â”€ studio.ts               # Music, SFX, Voice Changer, Media, Stems, and Singing mutations
+â”‚   â”œâ”€â”€ voices.ts               # Voice queries, canonical catalog, and custom voice mutations
+â”‚   â”œâ”€â”€ transcriptions.ts       # Whisper transcription mutations & timestamp ingestion
+â”‚   â”œâ”€â”€ agent.ts                # Real-time Voice Agent session & turn management
+â”‚   â”œâ”€â”€ admin.ts                # Admin user verification & role elevations
+â”‚   â”œâ”€â”€ traces.ts               # Native Convex Trace Engine queries, KPIs & pruning
+â”‚   â””â”€â”€ credits.ts              # Credit transaction accounting ledger
+â”œâ”€â”€ src/
+â”‚   â”œâ”€â”€ app/                    # Next.js App Router
+â”‚   â”‚   â”œâ”€â”€ (dashboard)/        # Authenticated workspace layout
+â”‚   â”‚   â”‚   â”œâ”€â”€ text-to-speech/ # Upgraded TTS studio view & generation playback
+â”‚   â”‚   â”‚   â”œâ”€â”€ transcribe/     # Whisper STT studio with timestamp scrubber
+â”‚   â”‚   â”‚   â”œâ”€â”€ music/          # Music Studio (MusicGen beats & ACE-Step songs)
+â”‚   â”‚   â”‚   â”œâ”€â”€ sound-fx/       # Sound FX Studio (AudioGen Foley)
+â”‚   â”‚   â”‚   â”œâ”€â”€ voice-changer/  # Voice Changer Studio (OpenVoice v2)
+â”‚   â”‚   â”‚   â”œâ”€â”€ media/          # Visuals & Video Studio (SDXL, Qwen-Image, SenseNova, Wan2.1)
+â”‚   â”‚   â”‚   â”œâ”€â”€ clipper/        # Viral Video Clipper Studio (Whisper + YOLO11 reframing)
+â”‚   â”‚   â”‚   â”œâ”€â”€ agent/          # Real-time Duplex Voice Agent Studio (Silero VAD + Kokoro)
+â”‚   â”‚   â”‚   â”œâ”€â”€ observability/  # AI & Model Observability Dashboard (Dual-stream waterfall)
+â”‚   â”‚   â”‚   â”œâ”€â”€ voices/         # System & custom voice library
+â”‚   â”‚   â”‚   â”œâ”€â”€ voice-clone/    # Dedicated voice cloning studio
+â”‚   â”‚   â”‚   â”œâ”€â”€ usage/          # Usage & credit analytics ledger
+â”‚   â”‚   â”‚   â””â”€â”€ billing/        # Packs top-up & plan management
+â”‚   â”‚   â””â”€â”€ api/                # Edge API routes & audio streaming proxy
+â”‚   â”œâ”€â”€ features/               # Modular domain feature components
+â”‚   â”‚   â”œâ”€â”€ text-to-speech/     # TTS editor, presets, sliders, history search, audio preview
+â”‚   â”‚   â”œâ”€â”€ speech-to-text/     # Whisper waveform scrubber & timestamp block renderer
+â”‚   â”‚   â”œâ”€â”€ agent/              # Real-time voice agent visualizer, VAD & turn inspector
+â”‚   â”‚   â”œâ”€â”€ clipper/            # Viral clipper video player, subtitles & reframe controls
+â”‚   â”‚   â”œâ”€â”€ observability/      # Telemetry KPI cards, trace waterfall, filters & JSON export
+â”‚   â”‚   â”œâ”€â”€ usage/              # Credit breakdown charts, burn trends & audit ledger
+â”‚   â”‚   â”œâ”€â”€ voices/             # Voice card grid, category filters, audition players
+â”‚   â”‚   â”œâ”€â”€ voice-clone/        # Audio stem recorder, upload dropzone, clone wizard
+â”‚   â”‚   â””â”€â”€ dashboard/          # Sidebar navigation and workspace overview
+â”‚   â”œâ”€â”€ lib/                    # Storage, R2 S3 client, Convex clients, Langfuse dual-stream tracer
+â”‚   â””â”€â”€ trpc/                   # End-to-end typed RPC routers (voices, studio, agent, admin, billing)
+â””â”€â”€ scripts/                    # Voice seeding, admin bootstrap, and Modal endpoint test suites
 ```
 
 ---
@@ -802,3 +802,15 @@ Engineered & Built with precision by **[Samuel Olubukun](https://samuelolubukun.
 <p align="center">
   <sub>Cadence - Make Anything Sound Possible. Built for reliable, high-performance generative voice, music, speech, image, video & media intelligence.</sub>
 </p>
+
+
+### Vercel marketing-only switch
+
+The repo runs as the normal full self-hosted app by default.
+
+- Default (no env var / `CADENCE_MARKETING_ONLY` not `true`): normal full app build (dashboard, auth, API/tRPC routes, middleware).
+- `CADENCE_MARKETING_ONLY=true`: static marketing-only landing site for Vercel (no middleware, no API routes, no product routes). Use this on Vercel to avoid Functions/Fluid Active CPU for ordinary page visits.
+
+For Vercel marketing deployment, set `CADENCE_MARKETING_ONLY=true`.
+For self-hosting/local full app, leave it unset.
+
